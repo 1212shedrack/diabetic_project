@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Your Prediction History</h2>
+<table style="border-style: double;">
+  <tr>
+    <th>Date</th>
+    <th>Glucose</th>
+    <th>BMI</th>
+    <th>Age</th>
+    <th>Insulin</th>
+    <th>SkinThickness</th>
+    <th>BloodPressure</th>
+    <th>DPF</th>
+    <th>Gender</th>
+    <th>Smoking</th>
+    <th>Physical Low</th>
+    <th>Physical Moderate</th>
+    <th>Diet Vegan</th>
+    <th>Diet Vegetarian</th>
+    <th>Family History</th>
+    <th>Result</th>
+  </tr>
+  {% for record in records %}
+  <tr>
+    <td>{{ record.created_at|date:"Y-m-d H:i" }}</td>
+    <td>{{ record.Glucose }}</td>
+    <td>{{ record.BMI }}</td>
+    <td>{{ record.Age }}</td>
+    <td>{{ record.Insulin }}</td>
+    <td>{{ record.SkinThickness }}</td>
+    <td>{{ record.BloodPressure }}</td>
+    <td>{{ record.DiabetesPedigreeFunction }}</td>
+    <td>{{ record.Gender_Male }}</td>
+    <td>{{ record.Smoking_Yes }}</td>
+    <td>{{ record.PhysicalActivity_Low }}</td>
+    <td>{{ record.PhysicalActivity_Moderate }}</td>
+    <td>{{ record.DietType_Vegan }}</td>
+    <td>{{ record.DietType_Vegetarian }}</td>
+    <td>{{ record.FamilyHistory_Yes }}</td>
+    <td>{{ record.result }}</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="16">No records yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

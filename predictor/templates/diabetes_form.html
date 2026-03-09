@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Predict - Diabetes App{% endblock %}
+{% block content %}
+  <h2>Diabetes Prediction</h2>
+  <p><i>Fill this information below</i></p>
+
+  <form method="post">
+    {% csrf_token %}
+    {% for field in form %}
+      <label for="{{ field.id_for_label }}">
+        {{ field.label }}
+        {% if field.field.min_value is not None and field.field.max_value is not None %}
+          (Min: {{ field.field.min_value }}, Max: {{ field.field.max_value }})
+        {% endif %}
+      </label>
+      {{ field }}
+      {% if field.errors %}
+        <div class="error">{{ field.errors|striptags }}</div>
+      {% endif %}
+    {% endfor %}
+    <br>
+    <button type="submit" class="btn">Predict</button>
+  </form>
+
+  {% if prediction %}
+    <h2>Prediction Result: {{ prediction }}</h2>
+  {% endif %}
+{% endblock %}
